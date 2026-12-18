@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b18" />
+  <meta name="description" content="一个冷淡但可靠的二次元学习提醒助手。" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" />
+  <title>NEURO // 学习督察</title>
+  <style>
+    :root{--bg:#070b18;--panel:rgba(13,21,43,.84);--panel2:rgba(10,17,35,.92);--line:rgba(83,153,255,.24);--blue:#4da7ff;--cyan:#65f4ff;--pink:#fa5bc8;--text:#e9f2ff;--muted:#8495b3;--green:#71f5d0;--danger:#ff739c;--shadow:0 18px 55px rgba(0,0,0,.34)}
+    *{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}body{margin:0;min-height:100vh;font-family:Inter,"SF Pro Display","Segoe UI",system-ui,-apple-system,"Noto Sans SC",sans-serif;color:var(--text);background:radial-gradient(ellipse at 80% -10%,rgba(37,99,235,.25),transparent 38%),radial-gradient(ellipse at 0% 46%,rgba(120,42,180,.13),transparent 32%),linear-gradient(155deg,#080d1d 0%,#060916 58%,#0a1022 100%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(99,158,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(99,158,255,.13) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:0}
+    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .shell{position:relative;z-index:1;width:min(100%,760px);margin:0 auto;padding:18px 16px calc(34px + env(safe-area-inset-bottom));}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 1px 17px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:36px;height:36px;border:1px solid rgba(101,244,255,.6);display:grid;place-items:center;color:var(--cyan);font-size:17px;box-shadow:0 0 18px rgba(77,167,255,.18);transform:rotate(45deg);border-radius:8px}.brand-mark span{transform:rotate(-45deg)}.brand-name{font-size:12px;letter-spacing:.2em;font-weight:800}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:.18em;margin-top:3px}.status{display:flex;align-items:center;gap:7px;color:#9bb0ce;font-size:10px;letter-spacing:.13em}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+    .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,rgba(17,34,68,.92),rgba(9,14,30,.94) 58%,rgba(25,18,53,.88));box-shadow:var(--shadow);min-height:376px;margin-bottom:16px;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 10%,rgba(75,170,255,.07) 44%,transparent 70%);pointer-events:none}.hero-grid{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(100,160,255,.11) 50%,transparent 50.2%),linear-gradient(rgba(100,160,255,.06) 1px,transparent 1px);background-size:100% 100%,100% 38px;opacity:.45;mask-image:linear-gradient(to bottom,black,transparent)}
+    .hero-head{position:absolute;z-index:4;left:17px;right:17px;top:15px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:9px;letter-spacing:.22em;color:#85bfff}.unit{font-size:9px;color:#7185a9;letter-spacing:.12em;border:1px solid rgba(111,164,255,.2);padding:5px 8px;border-radius:4px;background:rgba(5,12,28,.4)}
+    .scan{position:absolute;z-index:2;left:0;right:0;top:48%;height:1px;background:linear-gradient(90deg,transparent,rgba(101,244,255,.4),transparent);box-shadow:0 0 18px rgba(101,244,255,.5);animation:scan 5.5s linear infinite;opacity:.38}
+    .orb{position:absolute;width:270px;height:270px;border:1px solid rgba(80,160,255,.17);border-radius:50%;left:50%;top:49%;transform:translate(-50%,-50%);box-shadow:0 0 65px rgba(34,127,255,.11),inset 0 0 55px rgba(34,127,255,.08)}.orb:before,.orb:after{content:"";position:absolute;inset:17px;border:1px dashed rgba(96,222,255,.2);border-radius:50%;animation:spin 24s linear infinite}.orb:after{inset:38px;border-style:solid;border-color:rgba(249,91,200,.16);animation-direction:reverse;animation-duration:32s}
+    .character-wrap{position:absolute;z-index:3;left:50%;bottom:-20px;width:min(82%,375px);height:350px;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 0 24px rgba(39,133,255,.22));animation:float 4.8s ease-in-out infinite;transition:filter .35s}.character{height:100%;width:100%;object-fit:contain;object-position:center bottom;user-select:none;-webkit-user-drag:none}.hero.mood-done .character-wrap{filter:drop-shadow(0 0 28px rgba(101,244,255,.38))}.hero.mood-start .character-wrap{filter:drop-shadow(0 0 22px rgba(250,91,200,.18))}
+    .speech{position:absolute;z-index:5;left:14px;right:14px;bottom:14px;border:1px solid rgba(100,176,255,.32);border-radius:12px;padding:11px 13px;background:rgba(5,11,26,.88);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.25)}.speech-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.speaker{font-size:9px;color:var(--cyan);letter-spacing:.2em}.mood{font-size:9px;color:#8294b1;letter-spacing:.1em}.speech-line{font-size:12px;line-height:1.65;color:#e5edff;min-height:20px}.speech-line:before{content:"▸ ";color:var(--pink)}
+    .clock-row{display:flex;align-items:flex-end;justify-content:space-between;padding:0 3px 13px}.date-label{font-size:10px;color:var(--muted);letter-spacing:.14em}.clock{font-size:24px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#eaf5ff;text-shadow:0 0 22px rgba(77,167,255,.3)}
+    .metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px;margin-bottom:15px}.metric{border:1px solid rgba(87,147,232,.19);background:rgba(13,22,44,.78);border-radius:13px;padding:12px 12px 11px;min-width:0}.metric-label{font-size:9px;color:var(--muted);letter-spacing:.14em}.metric-value{font-size:19px;font-weight:700;margin-top:5px;color:#edf6ff;font-variant-numeric:tabular-nums}.metric-value small{font-size:10px;color:#91a4c2;font-weight:500}
+    .panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 12px 36px rgba(0,0,0,.16);backdrop-filter:blur(10px)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.section-title{font-size:12px;font-weight:800;letter-spacing:.16em}.section-kicker{font-size:9px;color:var(--muted);letter-spacing:.1em;margin-top:4px}.progress-track{height:7px;border-radius:99px;background:#16223c;overflow:hidden;margin:0 0 7px;border:1px solid rgba(105,156,238,.11)}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--pink));border-radius:99px;box-shadow:0 0 12px rgba(101,244,255,.55);transition:width .35s ease}.progress-caption{display:flex;justify-content:space-between;font-size:10px;color:#8ea2c2}
+    .task-list{display:grid;gap:9px}.task{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:11px 10px;border:1px solid rgba(91,143,218,.16);border-radius:12px;background:rgba(7,14,31,.58);transition:border-color .2s,background .2s}.task.done{border-color:rgba(113,245,208,.3);background:rgba(24,67,66,.18)}.check{width:25px;height:25px;border-radius:8px;border:1px solid rgba(109,163,255,.48);background:rgba(17,31,59,.85);color:transparent;display:grid;place-items:center;font-weight:900;font-size:14px;padding:0}.task.done .check{background:rgba(54,174,151,.18);border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(113,245,208,.13)}.task-name{font-size:12px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}.task.done .task-name{color:#8eb5ad;text-decoration:line-through;text-decoration-color:rgba(113,245,208,.55)}.task-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.chip{font-size:9px;color:#9fb6d8;border:1px solid rgba(97,151,232,.18);background:rgba(27,47,81,.4);border-radius:4px;padding:3px 6px}.chip.time{color:#8beeff}.task-actions{display:flex;align-items:center;gap:4px}.remove{border:0;color:#607495;background:transparent;font-size:17px;padding:5px 4px;line-height:1}.remove:hover{color:var(--danger)}.empty{padding:19px 12px;text-align:center;color:#8a9bb7;font-size:11px;line-height:1.8;border:1px dashed rgba(107,159,237,.24);border-radius:11px}.empty strong{display:block;color:#dceaff;font-size:12px;margin-bottom:4px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:9px;color:#94a8c8;letter-spacing:.12em}.field input,.field select{width:100%;min-height:42px;color:var(--text);background:rgba(4,11,25,.8);border:1px solid rgba(91,151,238,.27);border-radius:9px;padding:9px 10px;font-size:12px}.field input::placeholder{color:#576985}.add-btn,.primary-btn,.secondary-btn{border-radius:9px;min-height:42px;padding:0 14px;font-size:11px;font-weight:750;letter-spacing:.08em}.add-btn,.primary-btn{border:1px solid rgba(103,225,255,.55);color:#061321;background:linear-gradient(100deg,#5fe5ff,#5b9cff);box-shadow:0 0 20px rgba(64,164,255,.16)}.add-btn{width:100%;grid-column:1/-1}.secondary-btn{background:rgba(19,33,59,.72);border:1px solid rgba(98,152,234,.25);color:#c4d9f8}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools button{width:100%}.note{margin:9px 1px 0;font-size:9px;line-height:1.6;color:#7185a6}.footer{text-align:center;color:#596b8b;font-size:9px;letter-spacing:.16em;padding:8px 0 2px}.toast{position:fixed;z-index:10;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 15px;border-radius:10px;background:rgba(8,19,38,.96);border:1px solid rgba(101,244,255,.45);box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:11px;color:#e8faff;transition:.25s;max-width:calc(100vw - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}@keyframes scan{0%{transform:translateY(-150px);opacity:0}20%{opacity:.4}80%{opacity:.25}100%{transform:translateY(190px);opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px var(--green)}}
+    @media(min-width:620px){.shell{padding:24px 22px 40px}.hero{min-height:420px}.character-wrap{height:400px;width:min(70%,400px)}.speech{left:20px;right:20px;bottom:18px}.metrics{gap:12px}.panel{padding:18px}}
+    @media(max-width:370px){.shell{padding-left:11px;padding-right:11px}.hero{min-height:345px}.character-wrap{height:315px;width:88%}.metric{padding:10px 8px}.metric-value{font-size:17px}.form-grid{grid-template-columns:1fr}.field.full,.add-btn{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><span>✦</span></div><div><div class="brand-name">NEURO / STUDY</div><div class="brand-sub">PERSONAL TASK SUPERVISOR</div></div></div>
+      <div class="status"><i class="dot"></i><span>SYSTEM ONLINE</span></div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-grid"></div><div class="orb"></div><div class="scan"></div>
+      <div class="hero-head"><span class="eyebrow">AI PARTNER // DAILY MODE</span><span class="unit">UNIT-07&nbsp; / &nbsp;BLUE</span></div>
+      <div class="character-wrap"><img class="character" src="./assets/character.webp" alt="蓝发蓝眼、穿黑色西装与蓝领带的二次元男性角色" /></div>
+      <div class="speech"><div class="speech-top"><span class="speaker">NEURO // 语音文本</span><span class="mood" id="mood">MOOD: NEUTRAL</span></div><div class="speech-line" id="dialogue" aria-live="polite">先把今天的任务列出来。计划写得再漂亮，也不会自动完成。</div></div>
+    </section>
+
+    <div class="clock-row"><div><div class="date-label" id="dateLabel">LOCAL DATE / --</div><div style="font-size:10px;color:#7185a6;margin-top:5px">今日任务 · 每天自动重置完成状态</div></div><div class="clock" id="clock">--:--:--</div></div>
+
+    <section class="metrics" aria-label="今日统计">
+      <div class="metric"><div class="metric-label">COMPLETION</div><div class="metric-value" id="percent">0<small>%</small></div></div>
+      <div class="metric"><div class="metric-label">COMPLETED</div><div class="metric-value" id="completedCount">0<small> / 0</small></div></div>
+      <div class="metric"><div class="metric-label">REMAINING</div><div class="metric-value" id="remainingCount">0<small> TASKS</small></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="section-title">TODAY'S OBJECTIVES</div><div class="section-kicker">执行进度 / DAILY PROGRESS</div></div><span class="chip" id="progressTag">0% COMPLETE</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-caption"><span>未完成事项</span><span id="progressText">0 / 0 已完成</span></div>
+      <div style="height:13px"></div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="section-title">ADD NEW OBJECTIVE</div><div class="section-kicker">添加每日重复任务</div></div><span class="chip">INPUT</span></div>
+      <form id="taskForm" class="form-grid">
+        <div class="field full"><label for="taskTitle">任务名称</label><input id="taskTitle" maxlength="48" placeholder="例如：数学圆锥曲线练习 30 分钟" required /></div>
+        <div class="field"><label for="taskSubject">科目 / 分类</label><select id="taskSubject"><option>数学</option><option>语文</option><option>英语</option><option>物理</option><option>化学</option><option>生物</option><option>其他</option></select></div>
+        <div class="field"><label for="taskTime">每日提醒时间</label><input id="taskTime" type="time" value="20:00" required /></div>
+        <button class="add-btn" type="submit">＋&nbsp; ADD TO DAILY QUEUE</button>
+      </form>
+      <p class="note">任务会保存在当前浏览器中，并按每日重复。完成状态在新的一天自动归零；删除任务不会影响其他任务。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="section-title">SYSTEM CONTROL</div><div class="section-kicker">安装与提醒设置</div></div><span class="chip">DEVICE</span></div>
+      <div class="tools"><button class="primary-btn" id="notifyBtn" type="button">开启系统通知</button><button class="secondary-btn" id="installBtn" type="button">安装到手机桌面</button></div>
+      <p class="note" id="notifyStatus">系统通知尚未启用。点击“开启系统通知”并允许浏览器发送通知。</p>
+      <p class="note">提醒说明：应用打开时会检查到期任务并发送通知。若浏览器被系统彻底关闭、强制停止或长时间挂起，纯网页无法保证准点提醒；要实现关闭应用后仍可靠提醒，需要额外的推送服务。</p>
+    </section>
+    <footer class="footer">NEURO STUDY SYSTEM · LOCAL STORAGE ENABLED</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const STORAGE_KEY = 'neuro-study-tasks-v1';
+    const $ = (id) => document.getElementById(id);
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    };
+    const safeParse = (raw, fallback) => { try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } };
+    let tasks = safeParse(localStorage.getItem(STORAGE_KEY), []);
+    if (!Array.isArray(tasks)) tasks = [];
+    let installPrompt = null;
+    let toastTimer = null;
+    let registration = null;
+
+    const lines = {
+      empty: ['任务列表是空的。先定义目标，再谈执行。','你有时间看界面，应该也有时间写下第一项任务。','没有计划，就没有可供检查的进度。'],
+      idle: ['今天还没有完成任何一项。先开始，别继续和待办列表对视。','进度为零。我暂时没有值得表扬的内容。','先做最小的一步。犹豫不会计入完成数。'],
+      started: ['完成了一部分。保持这个节奏，下一项。','至少行动了。别急着给自己放假。','进度已更新。把注意力放回剩余任务。','不错，记录到了。继续处理下一件事。'],
+      done: ['全部完成。今天的执行记录合格。现在按计划休息。','任务清空。结果比口头保证更有说服力。','完成度 100%。今天到此为止，不必额外加码。']
+    };
+    const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
+    function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+    function showToast(message){ const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600); }
+    function stats(){ const today=todayKey(); const completed=tasks.filter(t=>t.doneDate===today).length; const total=tasks.length; return {completed,total,remaining:total-completed,percent:total?Math.round(completed/total*100):0}; }
+    function dialogue(force){
+      const s=stats(); let pool, mood;
+      if (!s.total){pool=lines.empty;mood='MOOD: IDLE';$('hero').className='hero';}
+      else if(s.percent===100){pool=lines.done;mood='MOOD: APPROVED';$('hero').className='hero mood-done';}
+      else if(s.completed>0){pool=lines.started;mood='MOOD: FOCUSED';$('hero').className='hero mood-start';}
+      else{pool=lines.idle;mood='MOOD: NEUTRAL';$('hero').className='hero';}
+      $('mood').textContent=mood;
+      if(force) $('dialogue').textContent=force;
+      else $('dialogue').textContent=pick(pool);
+    }
+    function render(){
+      const today=todayKey(); const s=stats();
+      $('percent').innerHTML=`${s.percent}<small>%</small>`;
+      $('completedCount').innerHTML=`${s.completed}<small> / ${s.total}</small>`;
+      $('remainingCount').innerHTML=`${s.remaining}<small> TASKS</small>`;
+      $('progressFill').style.width=s.percent+'%';
+      $('progressText').textContent=`${s.completed} / ${s.total} 已完成`;
+      $('progressTag').textContent=`${s.percent}% COMPLETE`;
+      const list=$('taskList'); list.innerHTML='';
+      if(!tasks.length){ const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<strong>当前没有每日任务</strong>先添加一项具体、可执行的任务。';list.appendChild(empty); }
+      tasks.forEach(task=>{
+        const done=task.doneDate===today;
+        const row=document.createElement('article');row.className='task'+(done?' done':'');
+        const check=document.createElement('button');check.className='check';check.type='button';check.setAttribute('aria-label',done?'取消完成':'标记完成');check.textContent='✓';
+        check.addEventListener('click',()=>{ const wasDone=task.doneDate===today; task.doneDate=wasDone?null:today;save();render();dialogue(wasDone?'已取消完成状态。进度同步回退。':'已记录完成。至少这件事，你没有只停留在计划里。'); });
+        const info=document.createElement('div');
+        const name=document.createElement('div');name.className='task-name';name.textContent=task.title;
+        const meta=document.createElement('div');meta.className='task-meta';
+        const subject=document.createElement('span');subject.className='chip';subject.textContent=task.subject||'其他';
+        const time=document.createElement('span');time.className='chip time';time.textContent=`提醒 ${task.time||'未设置'}`;
+        meta.append(subject,time);info.append(name,meta);
+        const actions=document.createElement('div');actions.className='task-actions';
+        const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.setAttribute('aria-label','删除任务');remove.textContent='×';remove.addEventListener('click',()=>{if(confirm(`删除每日任务“${task.title}”？`)){tasks=tasks.filter(t=>t.id!==task.id);save();render();dialogue('任务已删除。列表已同步。');}});
+        actions.appendChild(remove);row.append(check,info,actions);list.appendChild(row);
+      });
+    }
+    $('taskForm').addEventListener('submit',(event)=>{
+      event.preventDefault(); const title=$('taskTitle').value.trim(); const subject=$('taskSubject').value; const time=$('taskTime').value;
+      if(!title){showToast('先填写任务名称。');return;}
+      tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),title,subject,time,doneDate:null,createdAt:Date.now()});
+      save();$('taskTitle').value='';render();dialogue('已添加。到设定时间我会提醒你；现在就可以开始。');showToast('任务已加入每日清单。');
+    });
+    function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('zh-CN',{hour12:false});$('dateLabel').textContent='LOCAL DATE / '+d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).replaceAll('/',' . ');}
+    function sentSet(){const key='neuro-notified-'+todayKey();return {key,value:safeParse(localStorage.getItem(key),[])};}
+    async function sendNotification(task){
+      const body=`${task.subject||'学习任务'}：${task.title}`;
+      try{
+        if(registration && registration.showNotification){await registration.showNotification('NEURO // 任务提醒',{body,icon:'./assets/icon-192.png',badge:'./assets/icon-192.png',tag:`neuro-${task.id}`,renotify:false,data:{url:'./'}});}
+        else if('Notification' in window){new Notification('NEURO // 任务提醒',{body,icon:'./assets/icon-192.png'});}
+        else {showToast('到时间了：'+task.title);}
+      }catch(error){showToast('到时间了：'+task.title);}
+    }
+    async function checkDue(){
+      const now=new Date();const hhmm=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const sent=sentSet();let changed=false;const due=[];
+      for(const task of tasks){
+        if(!task.time||task.doneDate===todayKey()||task.time>hhmm||sent.value.includes(task.id))continue;
+        due.push(task);sent.value.push(task.id);changed=true;
+      }
+      if(changed)localStorage.setItem(sent.key,JSON.stringify(sent.value));
+      if(!due.length)return;
+      if('Notification' in window && Notification.permission==='granted'){
+        for(const task of due) await sendNotification(task);
+      } else {
+        const first=due[0];showToast(`到时间了：${first.title}${due.length>1?`（另有 ${due.length-1} 项）`:''}`);
+      }
+    }
+    async function enableNotifications(){
+      if(!('Notification' in window)){showToast('当前浏览器不支持系统通知。');$('notifyStatus').textContent='当前浏览器不支持 Notification API。';return;}
+      try{
+        const permission=await Notification.requestPermission();
+        if(permission==='granted'){$('notifyStatus').textContent='系统通知已授权。只要应用仍在运行，就会检查到期任务。';showToast('通知权限已开启。');await checkDue();}
+        else{$('notifyStatus').textContent='通知权限未开启。可在浏览器的网站设置中重新允许。';showToast('没有获得通知权限。');}
+      }catch(e){showToast('无法请求通知权限，请检查浏览器设置。');}
+    }
+    $('notifyBtn').addEventListener('click',enableNotifications);
+    $('installBtn').addEventListener('click',async()=>{
+      if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;showToast(result.outcome==='accepted'?'已开始安装。':'安装操作已取消。');return;}
+      showToast('请打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。');
+    });
+    window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();installPrompt=e;$('installBtn').textContent='安装到手机桌面';});
+    window.addEventListener('appinstalled',()=>{showToast('NEURO 已安装到桌面。');$('installBtn').textContent='已安装';});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateClock();checkDue();}});
+    window.addEventListener('focus',()=>{updateClock();checkDue();});
+    if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+      navigator.serviceWorker.register('./sw.js').then(reg=>{registration=reg;}).catch(()=>{$('notifyStatus').textContent='离线缓存注册失败。通知仍可在部分浏览器中工作。';});
+    }
+    updateClock();render();dialogue();setInterval(updateClock,1000);setInterval(checkDue,15000);
+    if('Notification' in window && Notification.permission==='granted')$('notifyStatus').textContent='系统通知已授权。应用运行时会检查到期任务。';
+  })();
+  </script>
+</body>
+</html>
